@@ -20,7 +20,8 @@ const count=b=>[b.items.filter(done).length,b.items.length];
 
 /* ---------- places: {id, tail, y, label} ---------- */
 let spots=store.get('spots',{}),last=store.get('last',null),look=store.get('look',false),stars=store.get('stars',[]),bk=[],fw=[],cur=null,ready=0,want=null,backed=false,from=null;
-{const n={},was=last&&spots[last];for(const p of Object.values(spots)){for(let m;!ITEM[p.id]&&(m=/^(.+)\.(\d+)$/.exec(p.id))&&m[2]>1;)p.id=m[1]+'.'+(m[2]-1),p.tail='',p.y=0;   // a day taken back: the day before
+{const n={},was=last&&spots[last];for(const p of [...Object.values(spots),...stars])if(p.id==='comic2')p.id='day2',p.tail='',p.y=0;   // the trial comic is now Day 2 itself
+ for(const p of Object.values(spots)){for(let m;!ITEM[p.id]&&(m=/^(.+)\.(\d+)$/.exec(p.id))&&m[2]>1;)p.id=m[1]+'.'+(m[2]-1),p.tail='',p.y=0;   // a day taken back: the day before
   const i=ITEM[p.id];if(i&&!(n[i.b.id]?.t>p.t))n[i.b.id]=p}spots=n;last=was&&ITEM[was.id]?ITEM[was.id].b.id:null}
 const mySpot=()=>last&&spots[last]&&ITEM[spots[last].id]?spots[last]:null;
 const keep=()=>{store.set('spots',spots);store.set('last',last);store.set('look',look)};
