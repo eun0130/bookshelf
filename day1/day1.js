@@ -1,15 +1,18 @@
 /* Day 1 pages: level switch, finished mark, French lines (listen, slow, record). Page turning, answers, fill-in and faces come from the shared textbook engine. */
-/* a lesson with two full versions carries the switch on every page, and switching keeps the page */
-{const L=document.documentElement.dataset.level,two=document.body.dataset.two!=null;
-if(two)document.querySelectorAll('.pg').forEach(p=>{if(p.dataset.day!=='cover')p.insertAdjacentHTML('afterbegin','<div class="lvsw" role="group" aria-label="Level"><button data-level="easy">Easy</button><button data-level="hard">Detailed</button></div>')});
+/* every lesson has two full versions: it carries the switch on every page, and switching keeps the page */
+{const L=document.documentElement.dataset.level;
+document.querySelectorAll('.pg').forEach(p=>{if(p.dataset.day!=='cover')p.insertAdjacentHTML('afterbegin','<div class="lvsw" role="group" aria-label="Level"><button data-level="easy">Easy</button><button data-level="hard">Detailed</button></div>')});
 document.querySelectorAll('button[data-level]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.level===L);
  b.onclick=()=>{try{localStorage.setItem('shelf-level',b.dataset.level)}catch{}if(b.dataset.level===L)return;
-  const k=b.closest('.pg').dataset.day,to=two?({why:'idea',teach:'practice'}[k]||k):'cover';history.replaceState(null,'','#'+to);location.reload()}})}
+  const k=b.closest('.pg').dataset.day,to={why:'idea',teach:'practice'}[k]||k;history.replaceState(null,'','#'+to);try{sessionStorage.setItem('shelf-lvsw',to)}catch{}location.reload()}});
+// after switching, the keyboard and screen reader are still on the switch
+try{const k=sessionStorage.getItem('shelf-lvsw');sessionStorage.removeItem('shelf-lvsw');if(k)setTimeout(()=>document.querySelector(`.pg[data-day="${CSS.escape(k)}"] button[aria-pressed=true]`)?.focus({preventScroll:true}),150)}catch{}}
 /* last page reached = finished; the bookshelf and Review read this */
 {const id=document.body.dataset.id,fin=()=>{if(self!==top||cur()!==P.length-1)return;   // inside the bookshelf, the bookshelf marks it, and only while studying
- try{if(!localStorage.getItem('shelf-done-'+id))localStorage.setItem('shelf-done-'+id,Date.now())}catch{}};
+ try{if(!localStorage.getItem('shelf-done-'+id))localStorage.setItem('shelf-done-'+id,Date.now());localStorage.setItem('shelf-done-lv-'+id,document.documentElement.dataset.level)}catch{}};
 book.addEventListener('scroll',()=>setTimeout(fin,150));
-next.addEventListener('click',()=>{if(cur()===P.length-1)top.location.href=new URL('../index.html#/b/'+id.split('.')[0],location.href).href})}
+next.addEventListener('click',()=>{if(cur()===P.length-1)top.location.href=new URL('../index.html#/b/'+id.split('.')[0],location.href).href},true)   // before the engine turns the page: without smooth scrolling the last page would be skipped
+}
 /* check page: at most one wrong */
 document.querySelectorAll('.pg.boss').forEach(pg=>{const all=[...pg.querySelectorAll('.mc')],first=new Map(),r=pg.querySelector('.verdict');
  all.forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||first.has(g))return;first.set(g,'r' in b.dataset);if(first.size<all.length)return;

@@ -34,23 +34,27 @@ function place(){try{
  if(path.includes('/essay/')){const i=BOOK[path.startsWith('grade9')?'essay-9':'essay-12'].items.find(i=>i.url.split('#')[1]===h.split('-').slice(0,2).join('-'));return i?{id:i.id,tail:h,y:w.scrollY,label:i.t}:null}
  const i=BOOKS.flatMap(b=>b.items).find(i=>i.url===path||i.url===path+'index.html');if(!i)return null;
  const pg=[...d.querySelectorAll('.pg')];
- if(pg.length){const bk=d.getElementById('book'),n=Math.max(0,Math.min(pg.length-1,Math.round(bk.scrollLeft/bk.clientWidth))),s=pg[n],own=path.startsWith('bookshelf/');return {id:i.id,tail:own?s.dataset.day:'p'+(n+1),y:s.scrollTop,n,end:n===pg.length-1,label:s.dataset.t.replace(/<[^>]*>/g,'')}}
+ if(pg.length){const bk=d.getElementById('book'),n=Math.max(0,Math.min(pg.length-1,Math.round(bk.scrollLeft/bk.clientWidth))),s=pg[n],own=path.startsWith('bookshelf/');return {id:i.id,tail:own?s.dataset.day:'p'+(n+1),y:s.scrollTop,n,end:n===pg.length-1,...(d.body.dataset.two!=null?{lv:d.documentElement.dataset.level}:{}),label:s.dataset.t.replace(/<[^>]*>/g,'')}}
  return {id:i.id,tail:h,y:w.scrollY,label:/^words/.test(h)?'Words':FRL[h.split('-')[0]]||'Case'}}catch{return null}}
 const same=(a,b)=>a&&b&&a.id===b.id&&(a.tail||'')===(b.tail||'');
 /* the next lesson, or the textbook beside the lesson: still studying */
 const follows=(a,b)=>{const D=x=>x.items.filter(i=>!i.bk&&!i.top);if(a.b!==b.b)return a.b.subj===b.b.subj&&GR.indexOf(b.b.g)-GR.indexOf(a.b.g)===1&&D(a.b).at(-1)===a&&D(b.b)[0]===b;if(a.g===b.g&&(a.bk||b.bk))return true;const L=D(a.b);return L.indexOf(a)>=0&&L.indexOf(b)-L.indexOf(a)===1};
 
 /* a lesson opened by its name goes to the place kept in it, never back to its cover */
+/* Easy or Detailed is one choice for all lessons. A search result that only Detailed has opens Detailed; back at my spot the old choice returns. */
+const level=()=>raw('shelf-level')==='hard'?'hard':'easy',setLevel=l=>{try{localStorage.setItem('shelf-level',l)}catch{}};let lvb=store.get('lvb',null);const keepLv=l=>store.set('lvb',lvb=l);if(lvb&&!store.get('look',false)){setLevel(lvb);keepLv(null)}
 function open(p,study){
  const s=mySpot(),o=spots[ITEM[p.id].b.id];if(!p.tail&&o&&o.id===p.id)p=o;if(cur&&!$('#reader').hidden&&!same(cur,p))push(cur);
  look=!(study||!s||same(s,p));
  if(!look&&study)moved(ITEM[p.id].b.id);
+ if(p.lv&&level()!==p.lv){if(look&&!lvb)keepLv(level());setLevel(p.lv)}
  backed=false;keep();load(p)}
 /* my spot moves to another place on purpose: both places are remembered, so one tap undoes it, until the first page turn */
 function moved(b,here){const p=mySpot();from=p&&(last!==b||here)?{b:last,p,k:b,old:spots[b]}:null;last=b}
 const undoBar=()=>`<p>New spot: ${esc(BOOK[from.k].name)}</p><button class="here" data-a="undo">${from.b===from.k?'Undo':'Back to '+esc(BOOK[from.b].name)}</button>`;
-function push(p){if(!same(bk.at(-1),p))bk.push(p);bk=bk.slice(-30);fw=[]}
+function push({lv,...p}){if(!same(bk.at(-1),p))bk.push(p);bk=bk.slice(-30);fw=[]}
 function load(p){
+ if(!look&&lvb){setLevel(lvb);keepLv(null)}
  const inSheet=sheet.open&&history.state&&history.state.sheet;if(sheet.open)sheet.close();clearTimeout(rt);pend=true;
  const u=urlOf(p),w=frame.contentWindow,now=(()=>{try{return w.location.href}catch{return ''}})();
  want={...p,at:Date.now()};ready=0;cur=null;if(!view.hidden&&show.v!=null)left[show.v]={o:[...view.querySelectorAll('details')].map(d=>d.open),y:view.scrollTop};
@@ -81,7 +85,7 @@ function pageLinks(d){
  const css=d.createElement('style');css.textContent='.pgl{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:12px 4px;margin:-12px -4px}';d.head.append(css);run(bk);
  new d.defaultView.MutationObserver(l=>l.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1&&n.isConnected&&!n.classList.contains('pgl'))run(n);else if(n.nodeType===3&&n.isConnected&&n.parentElement)run(n.parentElement)}))).observe(bk,{childList:true,subtree:true})}
 /* inside the open chapter the page is turned, not loaded again: opened answers stay open */
-function turn(p){try{const d=frame.contentDocument,b=d.getElementById('book'),P=[...d.querySelectorAll('.pg')],at=place();if(!ready||pend||!b||!P.length||!at||at.id!==p.id)return false;
+function turn(p){try{const d=frame.contentDocument,b=d.getElementById('book'),P=[...d.querySelectorAll('.pg')],at=place();if(!ready||pend||!b||!P.length||!at||at.id!==p.id||!look&&lvb)return false;
  const n=p.tail?(/^p\d+$/.test(p.tail)?+p.tail.slice(1)-1:P.findIndex(x=>x.dataset.day===p.tail)):0;if(!P[n])return false;
  if(sheet.open)shut();b.scrollTo({left:n*b.clientWidth,behavior:'instant'});P[n].scrollTop=p.y||0;const h=P[n].querySelector('h1,h2')||P[n];h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});want={...p};cur=place();bar(cur);return true}catch{return false}}
 function pageJump(a){if(!ready||pend)return;tick();const n=+a.dataset.n;if(a.dataset.id)return open({id:a.dataset.id,tail:'p'+n,y:0,label:'Page '+n});
@@ -105,7 +109,7 @@ function tick(){
  else if(was&&!look&&p.n!=null&&lvl(p)===lvl(was)&&Math.abs(p.n-was.n)>2){look=true;push(was)}   // a jump inside the lesson
  if(look&&(!mySpot()||same(p,mySpot()))){look=false;keep()}
  if(!look&&was&&!same(was,p))backed=false,fw=[],from=null;
- if(!look){if(p.end&&!raw('shelf-done-'+p.id)){store.set('done-'+p.id,Date.now())}last=ITEM[p.id].b.id;spots[last]={...p,t:Date.now()};keep()}
+ if(!look){if(p.end&&!raw('shelf-done-'+p.id)){store.set('done-'+p.id,Date.now())}if(p.end&&p.lv)localStorage.setItem('shelf-done-lv-'+p.id,p.lv);last=ITEM[p.id].b.id;const {lv,...q}=p;spots[last]={...q,t:Date.now()};keep()}
  bar(p)}
 setInterval(tick,500);addEventListener('pagehide',tick);
 
@@ -149,8 +153,8 @@ function starsV(){return `<h1>Stars</h1>`+(stars.length?Object.keys(SUB).map(k=>
 /* ---------- review: cards of finished lessons come back after 1, 3, 7 and 14 days ---------- */
 const DAY=864e5,GAPS=[1,3,7,14,30];let deck=null,flip=false,round=null;
 let wait=null;
-const need=cb=>{if(deck)return cb();if(wait)return void wait.push(cb);wait=[cb];const s=document.createElement('script');s.src='find.js?v='+FIND_V;s.onload=()=>{deck=CARDS.filter(c=>ITEM[c[0]]);FIND.forEach(r=>r[5]=norm(r[3]+' '+r[4]));wait.forEach(f=>f());wait=null};s.onerror=()=>{wait=null;s.remove();const m='This could not load. Check the connection, then try again.';if($('#res'))$('#res').innerHTML=`<p class="empty">${m}</p>`;toast(m)};document.body.append(s)};
-const kOf=c=>c[0]+'|'+c[1],due=()=>{const r=store.get('rev',{}),ok={},now=Date.now();return deck.filter(c=>ok[c[0]]??=done(ITEM[c[0]])).filter(c=>{const q=r[kOf(c)];return q?q.t<=now:(+raw('shelf-done-'+c[0])||seen(c[0]))+DAY<=now})};
+const need=cb=>{if(deck)return cb();if(wait)return void wait.push(cb);wait=[cb];const s=document.createElement('script');s.src='find.js?v='+FIND_V;s.onload=()=>{deck=CARDS.filter(c=>ITEM[c[0]]);FIND.forEach(r=>{r[6]=r[5]&&norm(r[5]);r[5]=norm(r[3]+' '+r[4])});wait.forEach(f=>f());wait=null};s.onerror=()=>{wait=null;s.remove();const m='This could not load. Check the connection, then try again.';if($('#res'))$('#res').innerHTML=`<p class="empty">${m}</p>`;toast(m)};document.body.append(s)};
+const kOf=c=>c[0]+'|'+c[1],mine=c=>!c[3]||c[3]===(raw('shelf-done-lv-'+c[0])||level()),due=()=>{const r=store.get('rev',{}),ok={},now=Date.now();return deck.filter(mine).filter(c=>ok[c[0]]??=done(ITEM[c[0]])).filter(c=>{const q=r[kOf(c)];return q?q.t<=now:(+raw('shelf-done-'+c[0])||seen(c[0]))+DAY<=now})};
 /* the two sites keep no finish date, so the day counts from when the bookshelf first sees the lesson finished */
 const seen=id=>{const s=store.get('seen',{});if(!s[id]){s[id]=Date.now();store.set('seen',s)}return s[id]};
 function reviewV(){
@@ -177,7 +181,7 @@ function results(){const el=$('#res');if(!el)return;if(!deck){el.innerHTML='<p c
  const V=W.filter(w=>!STOP.includes(w)),X=V.length?V:W,all=t=>W.every(w=>t.includes(w)),inW=(t,w)=>w.length>3||/[^\x00-\x7f]/.test(w)?t.includes(w):(' '+t).includes(' '+w),   // short words only at the start of a word
   rank=(t)=>{const n=norm(t);return n===W.join(' ')?0:n.startsWith(X[0])?1:X.every(w=>inW(n,w))?2:3};
  const les=Object.values(ITEM).filter(i=>i.url&&ok(i)&&all(i.q??=norm([i.b.name,SUB[i.b.subj],KO[i.b.subj],KB[i.b.id],i.g.name.replace(PW,''),i.g.ko,i.n&&'day '+i.n,i.t,i.sub,i.ko].join(' ')))).map(i=>[rank(i.t),i.t,`${i.b.name} · ${i.g.name}`,{id:i.id}]);
- const F=k=>FIND.map((r,n)=>[r,n]).filter(([r])=>r[0]===k&&ok(ITEM[r[1]])&&(/\.\d+$/.test(r[1])&&V.length?V.every(w=>inW(r[5],w)):all(r[5]))).map(([r,n])=>{const i=ITEM[r[1]];return [rank(r[3]),r[3],k==='p'?`${i.b.name} · ${i.t}`:`${r[4]} · ${i.b.name}, ${i.p==='fr'||i.p==='calc'?'Day '+i.n:i.t}`,{id:i.id,tail:r[2],label:r[3]}]});
+ const F=k=>FIND.map((r,n)=>[r,n]).filter(([r])=>r[0]===k&&ok(ITEM[r[1]])&&(/\.\d+$/.test(r[1])&&V.length?V.every(w=>inW(r[5],w)||r[6]&&inW(r[6],w)):all(r[5]))).map(([r,n])=>{const i=ITEM[r[1]],hv=r[6]&&V.length&&!V.every(w=>inW(r[5],w));return [rank(r[3]),r[3],k==='p'?`${hv?'Detailed · ':''}${i.b.name} · ${i.t}`:`${r[4]} · ${i.b.name}, ${i.p==='fr'||i.p==='calc'?'Day '+i.n:i.t}`,{id:i.id,tail:r[2],label:r[3],...(hv?{lv:'hard'}:{})}]});
  const cs=BOOKS.filter(b=>(ss==='all'||b.subj===ss)&&all(b.q??=norm([b.name,SUB[b.subj],KO[b.subj],KB[b.id],GK(b.g),SCI.includes(b.subj)?'science 과학':'',...(SCI.includes(b.subj)?b.groups.map(g=>PW.test(g.name)?'':g.name):[])].join(' '))));
  const ts=Object.values(TOP).filter(t=>(ss==='all'||t.s===ss)&&all(t.q??=norm([t.name,t.ko,SUB[t.s],KO[t.s],'science 과학'].join(' ')))).sort((a,b)=>rank(a.name)-rank(b.name));
  const big=(k,t,l,f)=>{const n=more[k]?99:5;return l.length?`<h2>${t} <span class="dim">${l.length}</span></h2>`+l.slice(0,n).map(f).join('')+(l.length>n?`<button class="btn" data-more="${k}">Show more</button>`:''):''};
@@ -189,7 +193,7 @@ function results(){const el=$('#res');if(!el)return;if(!deck){el.innerHTML='<p c
 
 /* ---------- start over: only finished marks, saved answers, review dates and the spot go; stars, essays and recordings stay ---------- */
 let undoR=null,redoN=0;
-const keysOf=i=>i.p==='calc'?['pass','s'].flatMap(k=>['easy','hard'].map(l=>`calc12-${k}-${i.id}-${l}`)):i.p==='fr'?[`bcf9-${i.id}-v2`]:i.b.subj==='essay'?[]:['shelf-done-'+i.id];
+const keysOf=i=>i.p==='calc'?['pass','s'].flatMap(k=>['easy','hard'].map(l=>`calc12-${k}-${i.id}-${l}`)):i.p==='fr'?[`bcf9-${i.id}-v2`]:i.b.subj==='essay'?[]:['shelf-done-'+i.id,'shelf-done-lv-'+i.id];
 /* a record as the lesson writes it when it is only opened: Undo may replace it, but never newer work */
 const blank=(k,v)=>{if(v==null)return true;let o;try{o=JSON.parse(v)}catch{return false}return k.startsWith('bcf9-')?!Object.values(o.done||{}).some(Boolean):k.startsWith('calc12-s-')?(o.at||'home')==='home'&&!Object.keys(o.ans||{}).length:false};
 function wipe(L){
@@ -248,7 +252,7 @@ const A={redo:()=>redoS(),unwipe,home(){location.hash='#/'},toc:()=>tocS(),find:
  back(){const s=mySpot();if(!s)return;tick();push(cur||want);look=false;keep();backed=true;if(!turn(s))load(s)},
  tospot(){const s=mySpot();if(!s)return;if($('#reader').hidden)return open(s,true);if(look)return A.back();shut()},
  undo(){if(!from)return;const {b,p,k,old}=from;if(old)spots[k]=old;else delete spots[k];spots[b]=p;last=b;from=null;look=false;backed=false;keep();load(p)},
- here(){look=false;const p=now();if(p){moved(ITEM[p.id].b.id,1);spots[last]={...p,t:Date.now()}}keep();toast('Your spot is here now');if(p)bar(p)},
+ here(){look=false;keepLv(null);const p=now();if(p){moved(ITEM[p.id].b.id,1);const {lv,...q}=p;spots[last]={...q,t:Date.now()}}keep();toast('Your spot is here now');if(p)bar(p)},
  prev(){if(bk.length)step(bk,fw)},fwd(){if(fw.length)step(fw,bk)},
  star(){const p=now();if(p){starIt(p);bar(p)}},
  alone(){tick();location.href=urlOf(cur||want)},
@@ -274,7 +278,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.unstar){starIt(stars[+d.unstar]);return show()}
  if(d.sub){ss=d.sub;more={};sheet.querySelectorAll('[data-sub]').forEach(x=>x.setAttribute('aria-pressed',x===b));return results()}
  if(d.more){more[d.more]=1;return results()}
- if(d.deck){round=deck.filter(c=>c[0]===d.deck);flip=false;return show()}});
+ if(d.deck){round=deck.filter(mine).filter(c=>c[0]===d.deck);flip=false;return show()}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){sq=e.target.value;store.set('q',sq);more={};results()}});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();findS()}});
 if(!location.hash)history.replaceState(null,'','#/');route();
