@@ -1,4 +1,4 @@
-:root{--ink:#1d2433;--dim:#566072;--line:#d8dee8;--soft:#f4f6f9;--sun:#ffc93c;--sunsoft:#fff6d9;--red:#d3303f;--math:#2362b5;--french:#c23a2b;--science:#0e7c75;--physics:#6a4bc4;--essay:#9a6200}
+:root{--ink:#1d2433;--dim:#566072;--line:#d8dee8;--soft:#f4f6f9;--sun:#ffc93c;--sunsoft:#fff6d9;--red:#d3303f;--math:#2362b5;--french:#c23a2b;--biology:#1f7a45;--chemistry:#a8346f;--physics:#6a4bc4;--earth:#0e7380;--essay:#9a6200}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden}
@@ -8,7 +8,7 @@ button{cursor:pointer;background:none;border:0;text-align:inherit}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
 #view:focus{outline:0}
-.math{--c:var(--math);--b:#e8f1fd}.french{--c:var(--french);--b:#fdecee}.science{--c:var(--science);--b:#e3f6f4}.physics{--c:var(--physics);--b:#f0ebff}.essay{--c:var(--essay);--b:#fff6d9}
+.math{--c:var(--math);--b:#e8f1fd}.french{--c:var(--french);--b:#fdecee}.biology{--c:var(--biology);--b:#e2f5e8}.chemistry{--c:var(--chemistry);--b:#fbe9f3}.earth{--c:var(--earth);--b:#e0f4f6}.physics{--c:var(--physics);--b:#f0ebff}.essay{--c:var(--essay);--b:#fff6d9}
 #view{flex:1;min-height:0;overflow-y:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 28px;width:100%;max-width:640px;margin:0 auto}
 h1{font:400 36px/1.05 Bangers,Impact,sans-serif;letter-spacing:1.2px}
 h2{font-size:18px;margin:22px 0 8px}
@@ -44,6 +44,19 @@ h2{font-size:18px;margin:22px 0 8px}
 .spine i{font-style:normal;font-size:11px;font-weight:700;margin-bottom:5px;background:#0003;line-height:18px}
 .spine .rib{position:absolute;right:7px;top:-2px;width:13px;height:27px;background:var(--sun);border:2px solid var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
 .gap{height:0}
+.row>button small{margin-left:auto;font-size:13px;font-weight:600;color:var(--dim)}
+.row>button{width:100%}
+.band{margin:22px 0 -8px;font:400 26px/1 Bangers,Impact,sans-serif;letter-spacing:1px}
+.lk{display:flex;align-items:center;gap:2px;min-height:44px;font-weight:700;font-size:14px}
+.lk .i{width:16px;height:16px}
+/* my spot, one tap away on every screen that is not the lesson */
+#myspot{width:100%;max-width:640px;margin:0 auto;padding:6px 10px;border-top:1.5px solid var(--line)}
+#myspot button{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:4px 12px;background:var(--sun);border:2.5px solid var(--ink);border-radius:12px;line-height:1.25}
+#myspot span{flex:1;min-width:0}#myspot b,#myspot small{display:block}
+#myspot small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#myspot.un{display:flex;align-items:center;justify-content:space-between;background:#d8f3ef}#myspot.un p{font-size:14px;font-weight:700}#myspot.un button{width:auto;font-size:14px;font-weight:800}
+.tospot{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;background:var(--sun);border:2px solid var(--ink);border-radius:10px;font-size:13px;font-weight:800}
+.tospot .i{width:16px;height:16px}
 /* book cards (one grade, or one subject) */
 .bk{display:flex;width:100%;gap:12px;align-items:center;margin-top:12px;padding:10px 12px;background:var(--b)}
 .bk>b{flex:none;width:52px;height:60px;border:2.5px solid var(--ink);border-radius:4px 8px 8px 4px;background:var(--c);color:#fff;display:grid;place-content:center;font:400 28px/1 Bangers,Impact,sans-serif}
@@ -56,6 +69,8 @@ h2{font-size:18px;margin:22px 0 8px}
 .steps{display:flex;gap:6px;margin:10px 0 12px}
 .steps button{flex:1;min-height:44px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:800;text-align:center;font-size:15px}
 .steps [aria-current]{background:var(--c);color:#fff}
+.steps.four button{font-size:13px}.steps.two [aria-pressed=true]{background:var(--ink);color:#fff}
+.steps+.steps{margin-top:-6px}
 .cover .btn{width:100%}
 details.g{border-bottom:1.5px solid var(--line)}
 .g summary{display:flex;align-items:center;gap:8px;min-height:50px;padding:8px 0;font-weight:800;list-style:none;cursor:pointer;line-height:1.3}
@@ -67,7 +82,7 @@ details.g{border-bottom:1.5px solid var(--line)}
 .it>.t{flex:1;min-width:0;display:flex;gap:10px;align-items:center;min-height:50px;padding:6px 0 6px 10px;line-height:1.3}
 .it .n{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-content:center;font-size:13px;font-weight:800}
 .it .n .i{width:18px;height:18px}
-.it.ok .n{background:var(--c,#0e7c75);color:#fff}
+.it.ok .n{background:var(--c,var(--ink));color:#fff}
 .it.me{background:var(--sun)}
 .it small{display:block;color:var(--dim);font-size:13px}
 .it.me small{color:var(--ink)}
@@ -110,6 +125,9 @@ mark{background:#fff07a;color:inherit;border-radius:2px}
 .pick button{min-height:44px;border:2px solid var(--line);border-radius:9px;font-size:13px;font-weight:800;text-align:center}
 .pick [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pick button:disabled{opacity:.3}
+.pick.four{grid-template-columns:repeat(4,1fr)}.pick.six{grid-template-columns:repeat(5,1fr) 1.5fr}
+.it .n.sp{background:var(--c);color:#fff;border-radius:6px}
+.it.off small{font-weight:400}
 /* review */
 .flip{padding:22px 18px;min-height:210px;display:grid;align-content:center;gap:12px;text-align:center;margin-top:14px;background:var(--b)}
 .flip b{font-size:23px;line-height:1.3}
