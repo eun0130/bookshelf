@@ -10,7 +10,7 @@ next.addEventListener('click',()=>{if(cur()===P.length-1)top.location.href=new U
 document.querySelectorAll('.pg.boss').forEach(pg=>{const all=[...pg.querySelectorAll('.mc')],first=new Map(),r=pg.querySelector('.verdict');
  all.forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||first.has(g))return;first.set(g,'r' in b.dataset);if(first.size<all.length)return;
   const bad=all.filter(x=>!first.get(x)).length;r.hidden=false;r.innerHTML=bad<2?`<b>Passed.</b> ${all.length-bad} of ${all.length} right on the first try.`:`<b>Almost.</b> ${bad} missed. Read the notes under them, then <button>try again</button>`;
-  const a=r.querySelector('button');if(a)a.onclick=()=>{first.clear();r.hidden=true;all.forEach(x=>{x.querySelectorAll('button').forEach(q=>q.classList.remove('r','w'));x.querySelector('.fb').className='fb'});pg.scrollTo({top:0,behavior:'smooth'})}}))});
+  const a=r.querySelector('button');if(a)a.onclick=()=>{first.clear();r.hidden=true;all.forEach(x=>{x.querySelectorAll('button').forEach(q=>q.classList.remove('r','w'));x.querySelector('.fb').className='fb'});pg.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}))});
 /* French lines. The voice stays on this device: only the last take of a line is kept. */
 {const au=new Audio();let rec=null;const DB=()=>new Promise((ok,no)=>{const q=indexedDB.open('shelf-voice',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const put=async(k,b)=>{const d=await DB();return new Promise((ok,no)=>{const t=d.transaction('v','readwrite');t.objectStore('v').put(b,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})},

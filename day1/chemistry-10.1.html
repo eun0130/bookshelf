@@ -7,7 +7,7 @@
 <title>Notes</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&family=Noto+Sans&display=swap">
 <link rel="stylesheet" href="../../calculus12/book/book.css">
-<link rel="stylesheet" href="day1.css">
+<link rel="stylesheet" href="day1.css?v=841d5dea">
 </head>
 <body data-id="chemistry-10.1" data-subj="science">
 <div id="book">
@@ -52,11 +52,11 @@
 </div>
 <nav id="bar"><button id="prev" aria-label="Page before">‹</button><button id="cbtn">Pages</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
 <div id="toc"><div><h3>Pages</h3><div id="tocl"></div></div></div>
-<script src="level.js"></script>
+<script src="level.js?v=b991822c"></script>
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js"></script>
+<script src="day1.js?v=272822c0"></script>
 <script>
 const at=(x,y,k)=>{const [r,c]={H:[9,'#fff'],O:[14,'#ef5f6b'],C:[15,'#5b6576']}[k];return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="2"/>`};
 const mol={H2:(x,y)=>at(x-8,y,'H')+at(x+8,y,'H'),O2:(x,y)=>at(x-12,y,'O')+at(x+12,y,'O'),H2O:(x,y)=>at(x-14,y+11,'H')+at(x+14,y+11,'H')+at(x,y,'O'),CO2:(x,y)=>at(x-24,y,'O')+at(x+24,y,'O')+at(x,y,'C'),CH4:(x,y)=>at(x-18,y-13,'H')+at(x+18,y-13,'H')+at(x-18,y+13,'H')+at(x+18,y+13,'H')+at(x,y,'C')};

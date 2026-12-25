@@ -7,7 +7,7 @@
 <title>Notes</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&family=Noto+Sans&display=swap">
 <link rel="stylesheet" href="../../calculus12/book/book.css">
-<link rel="stylesheet" href="day1.css">
+<link rel="stylesheet" href="day1.css?v=841d5dea">
 </head>
 <body data-id="physics-10.1" data-subj="physics">
 <div id="book">
@@ -49,11 +49,11 @@
 </div>
 <nav id="bar"><button id="prev" aria-label="Page before">‹</button><button id="cbtn">Pages</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
 <div id="toc"><div><h3>Pages</h3><div id="tocl"></div></div></div>
-<script src="level.js"></script>
+<script src="level.js?v=b991822c"></script>
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js"></script>
+<script src="day1.js?v=272822c0"></script>
 <script>
 const hy=x=>150-110*x*x,pipe=c=>`<path d="M20 ${hy(-1)}`+Array.from({length:41},(_,i)=>{const x=-1+i*.05;return `L${(180+x*160).toFixed(0)} ${hy(x).toFixed(1)}`}).join('')+`V184H20z" fill="${c}" stroke="${INK}" stroke-width="3"/>`;
 const sk8=(x)=>{const X=180+x*160,Y=hy(x),a=Math.atan(-220*x/160)*180/Math.PI;return `<g transform="translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${a.toFixed(1)})"><path d="M-18 -9h36" stroke="#ef5f6b" stroke-width="5" stroke-linecap="round"/><circle cx="-10" cy="-4" r="4" fill="${INK}"/><circle cx="10" cy="-4" r="4" fill="${INK}"/>${toonAt('j','happy',-20,-52,.5)}</g>`};

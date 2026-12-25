@@ -20,11 +20,12 @@ const count=b=>[b.items.filter(done).length,b.items.length];
 
 /* ---------- places: {id, tail, y, label} ---------- */
 let spots=store.get('spots',{}),last=store.get('last',null),look=store.get('look',false),stars=store.get('stars',[]),bk=[],fw=[],cur=null,ready=0,want=null,backed=false,from=null;
-{const n={},was=last&&spots[last];for(const p of Object.values(spots)){const i=ITEM[p.id];if(i&&!(n[i.b.id]?.t>p.t))n[i.b.id]=p}spots=n;last=was&&ITEM[was.id]?ITEM[was.id].b.id:null}
+{const n={},was=last&&spots[last];for(const p of Object.values(spots)){for(let m;!ITEM[p.id]&&(m=/^(.+)\.(\d+)$/.exec(p.id))&&m[2]>1;)p.id=m[1]+'.'+(m[2]-1),p.tail='',p.y=0;   // a day taken back: the day before
+  const i=ITEM[p.id];if(i&&!(n[i.b.id]?.t>p.t))n[i.b.id]=p}spots=n;last=was&&ITEM[was.id]?ITEM[was.id].b.id:null}
 const mySpot=()=>last&&spots[last]&&ITEM[spots[last].id]?spots[last]:null;
 const keep=()=>{store.set('spots',spots);store.set('last',last);store.set('look',look)};
 const urlOf=p=>{const i=ITEM[p.id],u=i.url;return ROOT+(p.tail?u.split('#')[0]+'#'+p.tail:u)};
-const name=p=>{const i=ITEM[p.id];return [i.b.name,i.bk?i.t:(i.n&&/^\d/.test(i.n)?(i.p==='self'&&!/\.1$/.test(i.id)?'Ch. ':'Day ')+i.n+', ':'')+i.t]};
+const name=p=>{const i=ITEM[p.id];return [i.b.name,i.bk?i.t:(i.n&&/^\d/.test(i.n)?(i.p==='self'&&!/^bookshelf/.test(i.url)?'Ch. ':'Day ')+i.n+', ':'')+i.t]};
 const FRL={home:'Case','':'Case',comic:'Comic',recap:'Warm-up',book:'Picture book',tenses:'Tenses',practice:'Practice',build:'Sentences',speak:'Voice',write:'Writing',talk:'Interview',interview:'Interview',game:'Solve',play:'Solve'};
 /* read the place from the open page; null while it loads or on a page that is not a lesson */
 function place(){try{
@@ -60,8 +61,10 @@ function load(p){
 /* The French pages record only when self===top, and read it once at the start (app.js, which also makes LEXSHIM), so it is set before. Too late: load once more. */
 const left={};let st=0;const isFr=w=>/grade9_french/.test(w.location.pathname);
 function earlySelf(){clearInterval(st);let k=0;st=setInterval(()=>{try{const w=frame.contentWindow;if(isFr(w)&&w.self!==w.top){w.shelfLate=!!w.LEXSHIM;w.self=w.top}}catch{}if(++k>4000)clearInterval(st)},1)}
+/* a link to the shelf inside a lesson: only the address after # changes, so nothing reloads. The next day, tapped while studying, is study. */
+let nextDay=null;const links=e=>{const a=e.target.closest('a[href*="index.html#/"]');if(!a||!/\/bookshelf\/(index\.html)?$/.test(a.pathname))return;e.preventDefault();tick();const t=(/^#\/r\/([\w.-]+)/.exec(a.hash)||[])[1];if(cur&&!look&&ITEM[t]&&follows(ITEM[cur.id],ITEM[t]))nextDay=t;location.hash=a.hash};
 let rt=0,pend=false,retry='';const page=u=>u.split('#')[0].split('?')[0].replace(/index\.html$/,'');
-frame.addEventListener('load',()=>{try{const w=frame.contentWindow,d=w.document;if(w.location.href==='about:blank'||pend&&want&&page(w.location.href)!==page(urlOf(want)))return;
+frame.addEventListener('load',()=>{try{const w=frame.contentWindow,d=w.document;if(!d.shelfLinks){d.shelfLinks=1;d.addEventListener('click',links)}if(w.location.href==='about:blank'||pend&&want&&page(w.location.href)!==page(urlOf(want)))return;
  const mine=pend;pend=false;clearInterval(st);clearTimeout(rt);w.addEventListener('pagehide',earlySelf);
  /* one contents bar is enough: the page's own site bar is folded away (lessons keep theirs, it holds the step menu) */
  if(!/lesson\.html/.test(w.location.pathname)){const s=d.createElement('style');s.textContent='#gm-bar{display:none!important}:root{--gm-h:0px!important}';d.head.append(s)}
@@ -120,7 +123,7 @@ function starsV(){return `<h1>Stars</h1>`+(stars.length?Object.keys(SUB).map(k=>
 /* ---------- review: cards of finished lessons come back after 1, 3, 7 and 14 days ---------- */
 const DAY=864e5,GAPS=[1,3,7,14,30];let deck=null,flip=false,round=null;
 let wait=null;
-const need=cb=>{if(deck)return cb();if(wait)return void wait.push(cb);wait=[cb];const s=document.createElement('script');s.src='find.js';s.onload=()=>{deck=CARDS.filter(c=>ITEM[c[0]]);FIND.forEach(r=>r[5]=norm(r[3]+' '+r[4]));wait.forEach(f=>f());wait=null};s.onerror=()=>{wait=null;s.remove();const m='This could not load. Check the connection, then try again.';if($('#res'))$('#res').innerHTML=`<p class="empty">${m}</p>`;toast(m)};document.body.append(s)};
+const need=cb=>{if(deck)return cb();if(wait)return void wait.push(cb);wait=[cb];const s=document.createElement('script');s.src='find.js?v='+FIND_V;s.onload=()=>{deck=CARDS.filter(c=>ITEM[c[0]]);FIND.forEach(r=>r[5]=norm(r[3]+' '+r[4]));wait.forEach(f=>f());wait=null};s.onerror=()=>{wait=null;s.remove();const m='This could not load. Check the connection, then try again.';if($('#res'))$('#res').innerHTML=`<p class="empty">${m}</p>`;toast(m)};document.body.append(s)};
 const kOf=c=>c[0]+'|'+c[1],due=()=>{const r=store.get('rev',{}),ok={},now=Date.now();return deck.filter(c=>ok[c[0]]??=done(ITEM[c[0]])).filter(c=>{const q=r[kOf(c)];return q?q.t<=now:(+raw('shelf-done-'+c[0])||seen(c[0]))+DAY<=now})};
 /* the two sites keep no finish date, so the day counts from when the bookshelf first sees the lesson finished */
 const seen=id=>{const s=store.get('seen',{});if(!s[id]){s[id]=Date.now();store.set('seen',s)}return s[id]};
@@ -165,7 +168,7 @@ function show(){const h=location.hash.slice(2),[r,id,x]=h.split('/'),read=!$('#r
  const tt=x&&document.getElementById('t-'+x);if(tt&&!same0)tt.scrollIntoView();
  const f=read&&left[h];if(f){view.querySelectorAll('details').forEach((d,n)=>d.open=!!f.o[n]);view.scrollTop=f.y}if(!same0||document.activeElement===document.body)view.focus({preventScroll:true})}
 function route(){const h=location.hash;if(skip===h){skip=null;return}skip=null;const m=/^#\/r\/([\w.-]+)/.exec(h);if(sheet.open)sheet.close();
- if(m&&ITEM[m[1]]&&ITEM[m[1]].url){const s=mySpot();if(cur&&cur.id===m[1]&&!$('#reader').hidden)return;const p=Object.values(spots).find(p=>p.id===m[1])||[...bk].reverse().find(p=>p.id===m[1])||{id:m[1]};look=!!s&&s.id!==m[1];keep();return load(p)}
+ if(m&&ITEM[m[1]]&&ITEM[m[1]].url){const s=mySpot();if(cur&&cur.id===m[1]&&!$('#reader').hidden)return;const p=Object.values(spots).find(p=>p.id===m[1])||[...bk].reverse().find(p=>p.id===m[1])||{id:m[1]};look=!!s&&s.id!==m[1]&&nextDay!==m[1];nextDay=null;keep();return load(p)}
  tick();cur=null;want=null;pend=false;clearTimeout(rt);round=null;flip=false;
  if(!$('#reader').hidden)try{frame.contentWindow.location.replace('about:blank')}catch{}   // stops sound and recording
  show()}

@@ -38,3 +38,4 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .mut{display:flex;gap:10px;justify-content:center}
 .mut button{width:64px;height:64px;border:2.5px solid #1d2433;border-radius:12px;font-size:28px;font-weight:900;color:#1d2433;box-shadow:3px 3px 0 #1d2433}
 .pred{display:flex;gap:8px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*,#book{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
