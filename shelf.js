@@ -153,8 +153,13 @@ function starsV(){return `<h1>Stars</h1>`+(stars.length?Object.keys(SUB).map(k=>
 
 /* ---------- review: cards of finished lessons come back after 1, 3, 7 and 14 days ---------- */
 const DAY=864e5,GAPS=[1,3,7,14,30];let deck=null,flip=false,round=null;
-let wait=null;
-const need=cb=>{if(deck)return cb();if(wait)return void wait.push(cb);wait=[cb];const s=document.createElement('script');s.src='find.js?v='+FIND_V;s.onload=()=>{deck=CARDS.filter(c=>ITEM[c[0]]);FIND.forEach(r=>{r[6]=r[5]&&norm(r[5]);r[5]=norm(r[3]+' '+r[4])});wait.forEach(f=>f());wait=null};s.onerror=()=>{wait=null;s.remove();const m='This could not load. Check the connection, then try again.';if($('#res'))$('#res').innerHTML=`<p class="empty">${m}</p>`;toast(m)};document.body.append(s)};
+/* find-base.js has the cards, ideas and French words; find-<subject>.js the text of the pages. Each is loaded once, when it is first needed */
+let FIND=[],STOP=[],wait=[];const got={},files=k=>['base',...(k==='all'?Object.keys(FIND_V).filter(x=>x!=='base'):FIND_V[k]?[k]:[])];
+const need=(cb,k)=>{const L=files(k);if(L.every(f=>got[f]===2))return cb();wait.push([L,cb]);getF(L)};
+const getF=L=>L.forEach(f=>{if(got[f])return;got[f]=1;const s=document.createElement('script');s.src=`find-${f}.js?v=${FIND_V[f]}`;s.onerror=()=>{s.remove();delete got[f];wait=wait.filter(w=>!w[0].includes(f));const m=`${f==='base'?'This':SUB[f]+' pages'} could not load. Check the connection, then try again.`,e=$('#late');if(e)e.textContent=m;toast(m)};document.body.append(s)});
+/* new days first, then by subject: the same order whichever file comes first */
+const addRows=(f,rows,stop,cards)=>{const K=Object.keys(SUB),at=r=>(/\.\d+$/.test(r[1])?0:9)+K.indexOf(ITEM[r[1]].b.subj);rows=rows.filter(r=>ITEM[r[1]]);rows.forEach(r=>{r[6]=r[5]&&norm(r[5]);r[5]=norm(r[3]+' '+r[4])});FIND=FIND.concat(rows).sort((a,b)=>at(a)-at(b));
+ if(cards){STOP=stop;deck=cards.filter(c=>ITEM[c[0]])}got[f]=2;wait=wait.filter(([L,cb])=>!L.every(f=>got[f]===2)||void cb());if(sheet.open)results()};
 const kOf=c=>c[0]+'|'+c[1],mine=c=>!c[3]||c[3]===(raw('shelf-done-lv-'+c[0])||level()),due=()=>{const r=store.get('rev',{}),ok={},now=Date.now();return deck.filter(mine).filter(c=>ok[c[0]]??=done(ITEM[c[0]])).filter(c=>{const q=r[kOf(c)];return q?q.t<=now:(+raw('shelf-done-'+c[0])||seen(c[0]))+DAY<=now})};
 /* the two sites keep no finish date, so the day counts from when the bookshelf first sees the lesson finished */
 const seen=id=>{const s=store.get('seen',{});if(!s[id]){s[id]=Date.now();store.set('seen',s)}return s[id]};
@@ -177,8 +182,9 @@ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 let sq=store.get('q',''),ss='all',more={};
 function findS(){sheet.setAttribute('aria-label','Search');sheet.innerHTML=`<div class="sh"><div class="head"><strong>Search</strong><span style="display:flex">${toSpot()}<button class="ic" data-a="close" aria-label="Close">${ic('x')}</button></span></div><input id="q" type="search" placeholder="chemistry 12, cells, 화학, 로그…" aria-label="Search every book" autocomplete="off" autocapitalize="off" value="${esc(sq)}"><div class="pick four" role="group" aria-label="Subject">${['all',...Object.keys(SUB)].map(k=>`<button data-sub="${k}" aria-pressed="${ss===k}">${k==='all'?'All':SUB[k]}</button>`).join('')}</div></div><div class="sl" id="res" aria-live="polite"></div>`;openSheet();$('#q').focus();results()}
 const hit=(t,W)=>{let o=esc(t);const n=norm(t);if(n.length!==t.length)return o;const w=W.find(w=>n.includes(w));if(!w)return o;const k=n.indexOf(w);return esc(t.slice(0,k))+'<mark>'+esc(t.slice(k,k+w.length))+'</mark>'+esc(t.slice(k+w.length))};
-function results(){const el=$('#res');if(!el)return;if(!deck){el.innerHTML='<p class="empty">Loading…</p>';need(results);return}const W=norm(sq).split(/\s+/).filter(Boolean),ok=i=>ss==='all'||i.b.subj===ss;
+function results(){const el=$('#res');if(!el)return;if(!deck){el.innerHTML='<p class="empty" id="late" role="status">Loading…</p>';getF(files());return}const W=norm(sq).split(/\s+/).filter(Boolean),ok=i=>ss==='all'||i.b.subj===ss;
  if(!W.length){const s=mySpot();el.innerHTML=`<p class="empty">Courses, topics, lessons, ideas and French words. ${s?'Your spot stays where it is.':''}</p>`;return}
+ const more1=files(ss).filter(f=>got[f]!==2);getF(more1);
  const V=W.filter(w=>!STOP.includes(w)),X=V.length?V:W,all=t=>W.every(w=>t.includes(w)),inW=(t,w)=>w.length>3||/[^\x00-\x7f]/.test(w)?t.includes(w):(' '+t).includes(' '+w),   // short words only at the start of a word
   rank=(t)=>{const n=norm(t);return n===W.join(' ')?0:n.startsWith(X[0])?1:X.every(w=>inW(n,w))?2:3};
  const les=Object.values(ITEM).filter(i=>i.url&&ok(i)&&all(i.q??=norm([i.b.name,SUB[i.b.subj],KO[i.b.subj],KB[i.b.id],i.g.name.replace(PW,''),i.g.ko,i.n&&'day '+i.n,i.t,i.sub,i.ko].join(' ')))).map(i=>[rank(i.t),i.t,`${i.b.name} · ${i.g.name}`,{id:i.id}]);
@@ -190,7 +196,7 @@ function results(){const el=$('#res');if(!el)return;if(!deck){el.innerHTML='<p c
   +big('t','Topics',ts,t=>{const g=[...new Set(t.items.map(x=>gn(ITEM[x].b.g)))];return `<div class="it ${t.s}"><button class="t" data-topic="${t.id}"><span class="n sp">${ic('list')}</span><span><b>${hit(t.name,W)}</b><small>${SUB[t.s]} · ${g.length>1?g[0]+' to '+g.at(-1):g[0]}</small></span></button></div>`});
  const sec=(k,t,l)=>{l.sort((a,b)=>a[0]-b[0]);const n=more[k]?60:6;return l.length?`<h2>${t} <span class="dim">${l.length}</span></h2>`+l.slice(0,n).map(r=>`<div class="it ${ITEM[r[3].id].b.subj}"><button class="t" data-pos="${esc(JSON.stringify(r[3]))}"><span><b>${hit(r[1],W)}</b><small>${hit(r[2].slice(0,120),W)}</small></span></button><button class="ic st" data-starpos="${esc(JSON.stringify(r[3]))}" aria-pressed="${stars.some(s=>same(s,r[3]))}" aria-label="Star ${esc(r[1])}">${ic('star')}</button></div>`).join('')+(l.length>n&&!more[k]?`<button class="btn" data-more="${k}">Show more</button>`:''):''};
  const pl=big('n','Planned days',Object.values(ITEM).filter(i=>!i.url&&ok(i)&&all(norm(i.b.name+' '+i.t))),i=>`<div class="it ${i.b.subj}"><button class="t" data-book="${i.b.id}"><span><b>${hit(i.t,W)}</b><small>${esc(i.b.name)} · planned</small></span></button></div>`);
- el.innerHTML=top+sec('l','Lessons',les)+sec('w','French words',F('w'))+sec('c','Ideas',F('c'))+sec('p','Pages',F('p'))+pl||(V.length?'':'<p class="empty">These words are on almost every page. Add one more word.</p>')||`<p class="empty">Nothing found for “${esc(sq)}”. Try a shorter word.</p>`}
+ el.innerHTML=top+sec('l','Lessons',les)+sec('w','French words',F('w'))+sec('c','Ideas',F('c'))+sec('p','Pages',F('p'))+pl+(more1.length?'<p class="empty" id="late" role="status">Looking in the pages…</p>':'')||(V.length?'':'<p class="empty">These words are on almost every page. Add one more word.</p>')||`<p class="empty">Nothing found for “${esc(sq)}”. Try a shorter word.</p>`}
 
 /* ---------- start over: only finished marks, saved answers, review dates and the spot go; stars, essays and recordings stay ---------- */
 let undoR=null,redoN=0;
