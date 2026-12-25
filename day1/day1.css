@@ -1,0 +1,40 @@
+/* Only what the shared textbook look (calculus12/book/book.css) does not have. */
+#gm-bar,#gm-sheet{display:none!important}
+body{padding-top:0!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two button{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px;font-size:13px;line-height:1.35}
+.two b{display:block;font-size:16px}
+.two [aria-pressed=true]{border-color:#1d2433;background:var(--sun);box-shadow:3px 3px 0 #1d2433}
+.plan ul{padding-left:20px}
+nav#bar button{min-height:44px}
+.reveal,.picks button,.mc button,.review .mc button,.les,.verdict button,.blank{min-height:44px}
+.les{align-items:center}
+.card1{border:2px solid #1d2433;border-radius:10px;padding:0 12px;background:#fff}
+.card1 summary{padding:10px 0;min-height:44px;font-weight:700;cursor:pointer}
+.card1 p{margin:0 0 10px}
+.verdict{border:2.5px solid #1d2433;border-radius:10px;padding:10px 12px;background:var(--sunsoft)}
+.verdict button{border:2px solid #1d2433;border-radius:8px;background:var(--sun);font-weight:800;padding:4px 10px}
+.les{color:#1d2433}
+.how{font-size:13.5px;color:var(--dim)}
+/* French */
+.pan .fig{border-radius:6px}
+.frl{padding:8px 0;border-top:1px dashed #1d2433}
+.pan .frl:first-of-type{border-top:0}
+.frl .who{display:block;width:100%;font-size:12px;color:var(--dim)}
+.frl .frt{font-size:19px;font-weight:700;line-height:1.35}
+.frl .en{font-size:15px}
+.frl .sy{color:#a3301c;font-size:14px;font-weight:600}
+.frl .ip{color:var(--dim);font-size:14px;font-family:"Noto Sans",sans-serif}
+.fb1{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fb1 button{border:2px solid #1d2433;background:#fff;border-radius:10px;min-height:44px;padding:0 12px;font-size:14px;font-weight:700}
+.fb1 button:first-child{background:var(--sun)}
+.nt{font-size:13.5px;color:var(--dim);margin-top:4px}
+.wd{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px 12px;box-shadow:3px 3px 0 #1d2433}
+.wd h3{font-size:24px}
+.wd .frl{border:0;padding:0}
+.hook{margin-top:8px;font-size:15px;background:var(--sunsoft);border-radius:8px;padding:8px 10px}
+[data-subj=french] .blank,[data-subj=french] .picks button{font-family:Inter,sans-serif;font-weight:700}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.mut{display:flex;gap:10px;justify-content:center}
+.mut button{width:64px;height:64px;border:2.5px solid #1d2433;border-radius:12px;font-size:28px;font-weight:900;color:#1d2433;box-shadow:3px 3px 0 #1d2433}
+.pred{display:flex;gap:8px;flex-wrap:wrap}

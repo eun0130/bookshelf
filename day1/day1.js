@@ -1,0 +1,31 @@
+/* Day 1 pages: level switch, finished mark, French lines (listen, slow, record). Page turning, answers, fill-in and faces come from the shared textbook engine. */
+document.querySelectorAll('button[data-level]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.level===document.documentElement.dataset.level);
+ b.onclick=()=>{try{localStorage.setItem('shelf-level',b.dataset.level)}catch{}history.replaceState(null,'','#cover');location.reload()}});
+/* last page reached = finished; the bookshelf and Review read this */
+{const id=document.body.dataset.id,fin=()=>{if(self!==top||cur()!==P.length-1)return;   // inside the bookshelf, the bookshelf marks it, and only while studying
+ try{if(!localStorage.getItem('shelf-done-'+id))localStorage.setItem('shelf-done-'+id,Date.now())}catch{}};
+book.addEventListener('scroll',()=>setTimeout(fin,150));
+next.addEventListener('click',()=>{if(cur()===P.length-1)top.location.href=new URL('../index.html#/b/'+id.split('.')[0],location.href).href})}
+/* check page: at most one wrong */
+document.querySelectorAll('.pg.boss').forEach(pg=>{const all=[...pg.querySelectorAll('.mc')],first=new Map(),r=pg.querySelector('.verdict');
+ all.forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||first.has(g))return;first.set(g,'r' in b.dataset);if(first.size<all.length)return;
+  const bad=all.filter(x=>!first.get(x)).length;r.hidden=false;r.innerHTML=bad<2?`<b>Passed.</b> ${all.length-bad} of ${all.length} right on the first try.`:`<b>Almost.</b> ${bad} missed. Read the notes under them, then <button>try again</button>`;
+  const a=r.querySelector('button');if(a)a.onclick=()=>{first.clear();r.hidden=true;all.forEach(x=>{x.querySelectorAll('button').forEach(q=>q.classList.remove('r','w'));x.querySelector('.fb').className='fb'});pg.scrollTo({top:0,behavior:'smooth'})}}))});
+/* French lines. The voice stays on this device: only the last take of a line is kept. */
+{const au=new Audio();let rec=null;const DB=()=>new Promise((ok,no)=>{const q=indexedDB.open('shelf-voice',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const put=async(k,b)=>{const d=await DB();return new Promise((ok,no)=>{const t=d.transaction('v','readwrite');t.objectStore('v').put(b,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})},
+get=async k=>{const d=await DB();return new Promise(ok=>{const q=d.transaction('v').objectStore('v').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})};
+const play=(src,r=1)=>{au.pause();au.src=src;au.preservesPitch=true;au.playbackRate=r;return au.play().catch(()=>{})};
+const note=(l,t)=>{let n=l.querySelector('.nt');if(!n){n=document.createElement('p');n.className='nt';n.setAttribute('role','status');l.append(n)}n.textContent=t};
+document.querySelectorAll('.frl').forEach(l=>{const k=l.dataset.k,me=l.querySelector('[data-me]'),rb=l.querySelector('[data-rec]');
+ get(k).then(b=>{if(b)me.hidden=false}).catch(()=>{});
+ l.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>play('a/'+k+'.mp3',+b.dataset.v));
+ me.onclick=async()=>{const b=await get(k);if(b)play(URL.createObjectURL(b))};
+ rb.onclick=async()=>{if(rec){rec.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder)return note(l,'This browser cannot record.');
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch{return note(l,'The microphone is off. Allow it in the browser, then try again.')}
+  const c=[],r=rec=new MediaRecorder(st);r.ondataavailable=e=>c.push(e.data);rb.textContent='Stop';note(l,'Recording. Say the line, then tap Stop.');
+  r.onstop=async()=>{clearTimeout(r.t);rec=null;st.getTracks().forEach(t=>t.stop());rb.textContent='Record again';try{await put(k,new Blob(c,{type:r.mimeType}));me.hidden=false;note(l,'Saved on this device. Tap Listen, then My voice, and compare.')}catch{note(l,'The recording could not be saved on this device.')}};
+  r.start();r.t=setTimeout(()=>r.state==='recording'&&r.stop(),12000)}})}
+/* picture helpers for the lesson scripts: F skips pictures of a level that is switched off; live redraws a simulation */
+const E=id=>document.getElementById(id),F=(id,h)=>{const e=E(id);if(e)e.innerHTML=h},live=(ids,f)=>{if(!E(ids[0]))return;ids.forEach(i=>E(i).addEventListener('input',f));f()};
