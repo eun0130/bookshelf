@@ -7,7 +7,7 @@
 <title>Notes</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&family=Noto+Sans&display=swap">
 <link rel="stylesheet" href="../../calculus12/book/book.css">
-<link rel="stylesheet" href="day1.css?v=841d5dea">
+<link rel="stylesheet" href="day1.css?v=dc8af8e1">
 </head>
 <body data-id="science-10.1" data-subj="science">
 <div id="book">
@@ -50,13 +50,13 @@
 <div class="strip"><div class="n">✔</div><div><small>Day 1</small><h1>Cards to keep</h1></div></div><p style="font-size:15px">Say the back out loud, then tap to check. These cards come back in Review after 1, 3, 7 and 14 days.</p><details class="card1"><summary>Which bases pair up?</summary><p>A with T, C with G.</p></details><details class="card1"><summary>Gene</summary><p>A stretch of DNA with instructions, usually for one protein.</p></details><details class="card1"><summary>Nucleotide</summary><p>Sugar + phosphate + base.</p></details><details class="card1"><summary>Mutation</summary><p>A change in the DNA. It can be harmful, helpful or have no effect.</p></details><div class="cm clear"><div class="say d" data-mood="cheer"><div><b class="who">PROF. DELTA</b>Three billion letters, and you can read the alphabet.</div></div></div><h2 class="sec">Where next</h2><a class="les" target="_top" href="../index.html#/r/science-10.2"><b>Day 2</b>The long-haired kitten</a><a class="les" target="_top" href="../index.html#/b/biology-11"><b>Biology 11</b>Cells, chapter 1</a><a class="les" target="_top" href="../index.html#/b/chemistry-10"><b>Chemistry 10</b>Where did the log go?</a>
 </section>
 </div>
-<nav id="bar"><button id="prev" aria-label="Page before">‹</button><button id="cbtn">Pages</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
-<div id="toc"><div><h3>Pages</h3><div id="tocl"></div></div></div>
-<script src="level.js?v=b991822c"></script>
+<nav id="bar"><button id="prev" aria-label="Page before">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="level.js?v=4a4a8644"></script>
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=272822c0"></script>
+<script src="day1.js?v=6715d923"></script>
 <script>
 const BC={A:'#ef5f6b',T:'#ffc93c',C:'#2f7de1',G:'#16a39a'},PR2={A:'T',T:'A',C:'G',G:'C'};
 F('cov',`<rect width="360" height="190" rx="12" fill="#e3f6f4"/>`+Array.from({length:13},(_,i)=>{const x=60+i*20,a=i*.55,y1=72+38*Math.sin(a),y2=72-38*Math.sin(a),k='ATCG'[i%4],m=(y1+y2)/2;return stroke(`M${x} ${y1.toFixed(1)}V${m}`,BC[k],7)+stroke(`M${x} ${m}V${y2.toFixed(1)}`,BC[PR2[k]],7)}).join('')+[1,-1].map(s=>stroke(Array.from({length:49},(_,i)=>(i?'L':'M')+(60+i*5)+' '+(72+s*38*Math.sin(i*.1375)).toFixed(1)).join(''),INK,5)).join('')+toonAt('j','wow',16,112,.95)+toonAt('d','point',276,112,.95));

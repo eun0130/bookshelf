@@ -39,3 +39,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .mut button{width:64px;height:64px;border:2.5px solid #1d2433;border-radius:12px;font-size:28px;font-weight:900;color:#1d2433;box-shadow:3px 3px 0 #1d2433}
 .pred{display:flex;gap:8px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){*,#book{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Easy | Detailed on every page of a lesson with two full versions */
+.lvsw{display:flex;width:max-content;margin:0 0 12px auto;border:2px solid #1d2433;border-radius:12px;overflow:hidden;background:#fff}
+.lvsw button{min-height:44px;padding:0 14px;border:0;background:none;color:#1d2433;font:700 14px Inter,system-ui,sans-serif}
+.lvsw button[aria-pressed=true]{background:#ffc93c}
+.lvsw+.strip{margin-top:0}

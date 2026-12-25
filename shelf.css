@@ -138,3 +138,8 @@ mark{background:#fff07a;color:inherit;border-radius:2px}
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .it.off .n{background:var(--soft)}
+/* start over */
+.redo{display:grid;gap:12px;align-content:start;padding-top:16px}.redo .btn{width:100%;padding:10px 14px}.redo .btn b,.redo .btn small{display:block;text-align:left}.redo .btn small{font-weight:400}.redo p{margin:0}
+.redo .danger{background:#b3303c;color:#fff;border-color:var(--ink);text-align:center}.redo .danger+.btn{text-align:center}
+.redo1{width:100%;margin-top:26px}
+.undo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:8px 8px 8px 14px;background:var(--soft);border-radius:12px}.undo button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700}
