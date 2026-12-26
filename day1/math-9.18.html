@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const atile=(x,y,kind,neg,X,U)=>{const w=kind===2?X:U,h=kind===0?U:X;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${neg?'#f6a7ad':'#a9d0fa'}" stroke="${INK}" stroke-width="1.8"/>`+label(x+w/2,y+h/2+5,(neg?'−':'')+['1','x','x²'][kind],{s:13})};
 const plot18=(x,y,X,U)=>atile(x,y,2,false,X,U)+[0,1,2].map(i=>atile(x+X+i*U,y,1,false,X,U)).join('');

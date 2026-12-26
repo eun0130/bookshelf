@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const s8i=(x,y,r,f,t,s=14)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${INK}" stroke-width="1.5"/>`+label(x,y+5,t,{s});
 const s8grid=(x0,y0,cols,rows,d,shift=0)=>Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,c)=>{const plus=(r+c)%2===0;return s8i(x0+c*d+(r<shift?d:0),y0+r*d,plus?14:19,plus?'#ffd0d4':'#d5f0dc',plus?'+':'−',17)}).join('')).join('');

@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const BC={A:'#ef5f6b',T:'#ffc93c',C:'#2f7de1',G:'#16a39a'},PR2={A:'T',T:'A',C:'G',G:'C'};
 F('cov',`<rect width="360" height="190" rx="12" fill="#e3f6f4"/>`+Array.from({length:13},(_,i)=>{const x=60+i*20,a=i*.55,y1=72+38*Math.sin(a),y2=72-38*Math.sin(a),k='ATCG'[i%4],m=(y1+y2)/2;return stroke(`M${x} ${y1.toFixed(1)}V${m}`,BC[k],7)+stroke(`M${x} ${m}V${y2.toFixed(1)}`,BC[PR2[k]],7)}).join('')+[1,-1].map(s=>stroke(Array.from({length:49},(_,i)=>(i?'L':'M')+(60+i*5)+' '+(72+s*38*Math.sin(i*.1375)).toFixed(1)).join(''),INK,5)).join('')+toonAt('j','wow',16,112,.95)+toonAt('d','point',276,112,.95));

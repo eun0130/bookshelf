@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const at=(x,y,k)=>{const [r,c]={H:[9,'#fff'],O:[14,'#ef5f6b'],C:[15,'#5b6576']}[k];return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="2"/>`};
 const mol={H2:(x,y)=>at(x-8,y,'H')+at(x+8,y,'H'),O2:(x,y)=>at(x-12,y,'O')+at(x+12,y,'O'),H2O:(x,y)=>at(x-14,y+11,'H')+at(x+14,y+11,'H')+at(x,y,'O'),CO2:(x,y)=>at(x-24,y,'O')+at(x+24,y,'O')+at(x,y,'C'),CH4:(x,y)=>at(x-18,y-13,'H')+at(x+18,y-13,'H')+at(x-18,y+13,'H')+at(x+18,y+13,'H')+at(x,y,'C')};

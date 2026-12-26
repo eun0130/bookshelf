@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const box8=(x,y,s,c,n)=>{const d=s*.3;let g=`<path d="M${x} ${y}l${d} ${-d}h${s}l${-d} ${d}z" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M${x+s} ${y}l${d} ${-d}v${s}l${-d} ${d}z" fill="#d9a441" stroke="${INK}" stroke-width="2"/><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${c}" stroke="${INK}" stroke-width="2"/>`;for(let i=1;i<n;i++)g+=stroke(`M${x+i*s/n} ${y}v${s}M${x} ${y+i*s/n}h${s}`,INK,1);return g};
 F('cov',`<rect width="360" height="190" rx="12" fill="#fdf0d5"/>`+box8(132,70,88,'#ffc93c',10)+label(180,26,'(10³)²',{s:22})+toonAt('j','wow',24,94,.95)+toonAt('d','point',266,94,.95));

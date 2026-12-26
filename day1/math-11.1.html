@@ -77,7 +77,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const hoop=(x,y)=>stroke(`M${x+20} ${y-34}V${y+90}`,INK,5)+`<rect x="${x+12}" y="${y-40}" width="7" height="42" fill="#fff" stroke="${INK}" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="14" ry="4" fill="none" stroke="#ef5f6b" stroke-width="4"/>`+stroke(`M${x-12} ${y+3}l5 18h14l5-18M${x-4} ${y+4}l3 17M${x+5} ${y+4}l-3 17`,'#5b6576',1.5);
 const ball=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f0913a" stroke="${INK}" stroke-width="2"/>`+stroke(`M${x-r} ${y}h${2*r}M${x} ${y-r}v${2*r}`,INK,1.3);

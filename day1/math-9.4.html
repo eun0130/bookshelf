@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const calc4=(x,v,cap,c)=>`<rect x="${x}" y="10" width="150" height="128" rx="14" fill="#1d2433"/><rect x="${x+12}" y="22" width="126" height="56" rx="6" fill="#d9ecd0"/>`+label(x+75,44,'6 + 3 × 2',{s:15})+label(x+75,70,v,{s:22,c})+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${x+14+(i%4)*32}" y="${88+Math.floor(i/4)*22}" width="26" height="16" rx="4" fill="#9aa3b2"/>`).join('')+label(x+75,160,cap,{s:14});
 F('cov',`<rect width="360" height="190" rx="12" fill="#e8f1fd"/>`+'<g transform="translate(27 0) scale(.85)">'+calc4(20,'12','',INK)+calc4(190,'18','','#b3303c')+'</g>'+toonAt('j','confused',144,116,.85));

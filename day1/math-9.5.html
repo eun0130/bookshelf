@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const peak=(h,w)=>`<path d="M0 ${h}L${w*.22} ${h*.55}L${w*.36} ${h*.68}L${w*.62} ${h*.18}L${w*.8} ${h*.52}L${w} ${h*.4}V${h}Z" fill="#9db4cc" stroke="${INK}" stroke-width="2"/><path d="M${w*.62} ${h*.18}l${-w*.075} ${h*.14}l${w*.04} ${-h*.03}l${w*.035} ${h*.05}l${w*.04} ${-h*.05}l${w*.02} ${h*.02}Z" fill="#fff"/>`;
 const flag=(x,y,t,c)=>stroke(`M${x} ${y}v-30`,INK,2.5)+`<path d="M${x} ${y-30}l20 6-20 7z" fill="${c}" stroke="${INK}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="4" fill="${INK}"/>`+label(x,y+18,t,{s:13,halo:1});

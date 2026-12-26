@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const G=['LL','Ll','ll'];
 const cat=(x,y,k,lo,c='#f5b56b')=>`<g transform="translate(${x} ${y}) scale(${k})">`+(lo?`<polygon points="${Array.from({length:32},(_,i)=>{const a=i*Math.PI/16,R=i%2?22:32;return (R*Math.cos(a)).toFixed(1)+','+(R*Math.sin(a)).toFixed(1)}).join(' ')}" fill="${c}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`:'')+`<path d="M-19 -6L-18 -30L-3 -19zM19 -6L18 -30L3 -19z" fill="${c}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle r="21" fill="${c}" stroke="${INK}" stroke-width="2"/><circle cx="-8" cy="-4" r="3" fill="${INK}"/><circle cx="8" cy="-4" r="3" fill="${INK}"/><path d="M-4 5h8l-4 5z" fill="#ef5f6b"/>`+stroke('M-8 9l-18 -2M-8 13l-17 5M8 9l18 -2M8 13l17 5',INK,1.5)+`</g>`;

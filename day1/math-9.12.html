@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const atile=(x,y,kind,neg,X,U)=>{const w=kind===2?X:U,h=kind===0?U:X;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${neg?'#f6a7ad':'#a9d0fa'}" stroke="${INK}" stroke-width="1.8"/>`+label(x+w/2,y+h/2+5,(neg?'−':'')+['1','x','x²'][kind],{s:13})};
 F('cov',`<rect width="360" height="190" rx="12" fill="#fdf0d5"/>`+[0,1].map(i=>atile(62+i*64,40,2,false,60,17)).join('')+[0,1,2].map(i=>atile(192+i*21,40,1,false,60,17)).join('')+[0,1,2,3].map(i=>atile(258+i%2*21,40+(i>>1)*21,0,false,60,17)).join('')+label(180,140,'what is in my pile?',{s:16})+toonAt('j','think',18,104,.9)+toonAt('d','point',270,104,.9));

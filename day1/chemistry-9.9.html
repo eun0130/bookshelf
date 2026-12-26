@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const s9e=(x,y,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${c}" stroke="${INK}" stroke-width="1"/>`;
 const s9mol=(cx,cy,atoms,bonds)=>atoms.map(([s,x,y,l])=>label(cx+x,cy+y+8,s,{s:22})+l.map(g=>{const t=g*Math.PI/180,px=cx+x+25*Math.cos(t),py=cy+y+25*Math.sin(t),dx=-6*Math.sin(t),dy=6*Math.cos(t);return s9e(px+dx,py+dy,'#8a93a5')+s9e(px-dx,py-dy,'#8a93a5')}).join('')).join('')+bonds.map(([i,j,n])=>{const a=atoms[i],b=atoms[j],L=Math.hypot(b[1]-a[1],b[2]-a[2]),ux=(b[1]-a[1])/L,uy=(b[2]-a[2])/L,mx=cx+(a[1]+b[1])/2,my=cy+(a[2]+b[2])/2;return Array.from({length:n},(_,k)=>{const o=(k-(n-1)/2)*12;return s9e(mx-uy*o-5*ux,my+ux*o-5*uy,'#ef5f6b')+s9e(mx-uy*o+5*ux,my+ux*o+5*uy,'#2f7de1')}).join('')}).join('');

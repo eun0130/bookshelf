@@ -83,7 +83,7 @@
 <script src="../../calculus12/book/book.js"></script>
 <script src="../../calculus12/book/toon.js"></script>
 
-<script src="day1.js?v=998942d7"></script>
+<script src="day1.js?v=fa7c9638"></script>
 <script>
 const qCell=(x,y,c='#f4f6f9')=>`<rect x="${x-6}" y="${y-18}" width="12" height="36" fill="${c}"/>`+stroke(`M${x-5} ${y-9}V${y+9}`,INK,6)+stroke(`M${x+5} ${y-18}V${y+18}`,INK,3);
 const qLamp=(x,y,g=0)=>(g?`<circle cx="${x}" cy="${y}" r="${(16+g*12).toFixed(1)}" fill="#ffc93c" opacity=".55"/>`:'')+`<circle cx="${x}" cy="${y}" r="14" fill="${g?'#fff0b3':'#fff'}" stroke="${INK}" stroke-width="2.5"/>`+stroke(`M${x-9} ${y-9}l18 18M${x+9} ${y-9}l-18 18`,INK,2);
