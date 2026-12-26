@@ -24,15 +24,18 @@ const put=async(k,b)=>{const d=await DB();return new Promise((ok,no)=>{const t=d
 get=async k=>{const d=await DB();return new Promise(ok=>{const q=d.transaction('v').objectStore('v').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})};
 const play=(src,r=1)=>{au.pause();au.src=src;au.preservesPitch=true;au.playbackRate=r;return au.play().catch(()=>{})};
 const note=(l,t)=>{let n=l.querySelector('.nt');if(!n){n=document.createElement('p');n.className='nt';n.setAttribute('role','status');l.append(n)}n.textContent=t};
+book.addEventListener('scroll',()=>setTimeout(()=>{if(rec&&rec.state==='recording'&&!P[cur()].contains(rec.l))rec.stop()},200));
 document.querySelectorAll('.frl').forEach(l=>{const k=l.dataset.k,me=l.querySelector('[data-me]'),rb=l.querySelector('[data-rec]');
  get(k).then(b=>{if(b)me.hidden=false}).catch(()=>{});
  l.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>play('a/'+k+'.mp3',+b.dataset.v));
  me.onclick=async()=>{const b=await get(k);if(b)play(URL.createObjectURL(b))};
- rb.onclick=async()=>{if(rec){rec.stop();return}
+ rb.onclick=async()=>{if(rec){if(rec.state==='recording'){if(rec.l!==l)note(l,'Your other recording has been stopped and saved. Tap Record to start here.');rec.stop()}return}
   if(!navigator.mediaDevices||!window.MediaRecorder)return note(l,'This browser cannot record.');
-  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch{return note(l,'The microphone is off. Allow it in the browser, then try again.')}
-  const c=[],r=rec=new MediaRecorder(st);r.ondataavailable=e=>c.push(e.data);rb.textContent='Stop';note(l,'Recording. Say the line, then tap Stop.');
-  r.onstop=async()=>{clearTimeout(r.t);rec=null;st.getTracks().forEach(t=>t.stop());rb.textContent='Record again';try{await put(k,new Blob(c,{type:r.mimeType}));me.hidden=false;note(l,'Saved on this device. Tap Listen, then My voice, and compare.')}catch{note(l,'The recording could not be saved on this device.')}};
-  r.start();r.t=setTimeout(()=>r.state==='recording'&&r.stop(),12000)}})}
+  rec={};note(l,'Opening the microphone.');let st,r;const off=()=>{rec=null;if(st)st.getTracks().forEach(t=>t.stop())};
+  try{st=await navigator.mediaDevices.getUserMedia({audio:true});r=new MediaRecorder(st)}catch{off();return note(l,'The microphone is off. Allow it in the browser, then try again.')}
+  if(!P[cur()].contains(l)){off();return note(l,'Not recorded: you left this page. Tap Record to start.')}
+  const c=[];rec=r;r.l=l;r.ondataavailable=e=>c.push(e.data);rb.textContent='Stop';note(l,'Recording. Say the line, then tap Stop.');
+  r.onstop=async()=>{clearTimeout(r.t);clearInterval(r.i);rec=null;st.getTracks().forEach(t=>t.stop());rb.textContent='Record again';try{await put(k,new Blob(c,{type:r.mimeType}));me.hidden=false;note(l,'Saved on this device. Tap Listen, then My voice, and compare.')}catch{note(l,'The recording could not be saved on this device.')}};
+  r.start();const t0=Date.now(),mx=+(l.dataset.take||12);if(mx>12)r.i=setInterval(()=>note(l,`Recording: ${Math.round((Date.now()-t0)/1000)} seconds. Tap Stop to end.`),5000);r.t=setTimeout(()=>r.state==='recording'&&r.stop(),mx*1000)}})}
 /* picture helpers for the lesson scripts: F skips pictures of a level that is switched off; live redraws a simulation */
 const E=id=>document.getElementById(id),F=(id,h)=>{const e=E(id);if(e)e.innerHTML=h},live=(ids,f)=>{if(!E(ids[0]))return;ids.forEach(i=>E(i).addEventListener('input',f));f()};
