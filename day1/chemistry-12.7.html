@@ -88,7 +88,7 @@
 const k12box=(x,y,w,h,c,a,b,s=16)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" stroke="${INK}" stroke-width="2"/>`+label(x+w/2,y+(b?h/2-3:h/2+s*.36),a,{s})+(b?label(x+w/2,y+h/2+17,b,{s:14,w:600}):'');
 const k12dot=(x,y,c='#2f7de1',r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="1.5"/>`;
 const k12st='min-height:44px;min-width:44px;margin:3px;padding:4px 10px;border:2px solid #1d2433;border-radius:10px;color:#1d2433;font:700 15px Inter,sans-serif;';
-const k12b=(t,k,on)=>`<button type="button" data-k="${k}"${on===undefined?'':` aria-pressed="${on}"`} style="${k12st}background:${on?'#ffc93c':'#fff'}">${t}</button>`;
+const k12b=(t,k,on)=>`<button type="button" data-k="${k}"${on===undefined?'':` aria-pressed="${on}"`} style="${k12st}${k==='ok'?'width:calc(100% - 6px);border-radius:12px;':''}background:${on||k==='ok'?'#ffc93c':'#fff'}">${t}</button>`;
 const k12ui=(id,draw,act)=>{const el=E(id);if(!el)return;el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;act(k);draw();const q=el.querySelector(`[data-k="${k}"]`);if(q)q.focus({preventScroll:true})});draw()};
 const k12n=v=>String(v).replace('-','−');
 /* a stone block a by b by c, drawn with its lower left front corner at x,y */
