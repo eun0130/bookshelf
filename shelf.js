@@ -200,7 +200,7 @@ function results(){const el=$('#res');if(!el)return;if(!deck){el.innerHTML='<p c
 
 /* ---------- start over: only finished marks, saved answers, review dates and the spot go; stars, essays and recordings stay ---------- */
 let undoR=null,redoN=0;
-const keysOf=i=>i.p==='calc'?['pass','s'].flatMap(k=>['easy','hard'].map(l=>`calc12-${k}-${i.id}-${l}`)):i.p==='fr'?[`bcf9-${i.id}-v2`]:i.b.subj==='essay'?[]:['shelf-done-'+i.id,'shelf-done-lv-'+i.id];
+const keysOf=i=>i.p==='calc'?['pass','s'].flatMap(k=>['easy','hard'].map(l=>`calc12-${k}-${i.id}-${l}`)):i.p==='fr'?[`bcf9-${i.id}-v2`]:i.b.subj==='essay'?[]:['shelf-done-'+i.id,'shelf-done-lv-'+i.id,'shelf-exam-'+i.id,'shelf-exam-'+i.id+'-d'];
 /* a record as the lesson writes it when it is only opened: Undo may replace it, but never newer work */
 const blank=(k,v)=>{if(v==null)return true;let o;try{o=JSON.parse(v)}catch{return false}return k.startsWith('bcf9-')?!Object.values(o.done||{}).some(Boolean):k.startsWith('calc12-s-')?(o.at||'home')==='home'&&!Object.keys(o.ans||{}).length:false};
 function wipe(L){
